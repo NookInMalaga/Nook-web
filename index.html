@@ -164,7 +164,8 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
   <h2 class="intro-title" data-i18n="intro-title">La misma cocina,<br><em>una nueva propuesta.</em></h2>
   <p class="intro-body" data-i18n="intro-body">Un pequeño refugio pensado para compartir y conectar. Identidad propia en el centro de la ciudad.</p>
   <div class="btn-row">
-    <a href="#menu" class="btn-fill" data-i18n="btn-menu">Ver la carta</a>
+    <a href="#menu-degustacion" class="btn-fill" data-i18n="btn-degustacion">Menú degustación</a>
+    <a href="#carta" class="btn-fill" data-i18n="btn-menu">Ver la carta</a>
     <a href="#reservas" class="btn-fill" data-i18n="nav-reservas">Reservas</a>
   </div>
 </div>
@@ -191,64 +192,87 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
 
 <section id="menu">
   <span class="section-eyebrow" data-i18n="menu-eyebrow">Menú &amp; Carta</span>
-  <h2 class="section-title" data-i18n="menu-title">Carta</h2>
+  <h2 class="section-title" id="menu-degustacion" data-i18n="md-title">Menú degustación</h2>
   <div class="menu-grid">
 
-    <!-- Menú by Emi — card destacada negra -->
     <div class="menu-card tall">
-      <span class="card-tag" data-i18n="menu-name-1">Experiencia completa</span>
-      <h3 class="card-name" data-i18n="menu-tag-snack1">Menú by Emi Schobert</h3>
-      <p class="card-desc" data-i18n="menu-desc-1">2 snacks · 1 entrante · 1 principal · 3 acompañamientos · 1 postre · agua y café</p>
-      <span class="card-price">72 €</span>
+      <span class="card-tag" data-i18n="md-tag">Menú by Emi Schobert</span>
+      <h3 class="card-name" data-i18n="md-name">Menú degustación</h3>
+      <p class="card-desc" data-i18n="md-desc">Cada menú está pensado para una persona. Agua y café incluidos.</p>
+      <span class="card-price" data-i18n="md-price">72 € por persona</span>
     </div>
 
-    <!-- Snacks -->
     <div class="menu-card">
-      <span class="card-tag">Snack</span>
-      <h3 class="card-name" data-i18n="menu-name-2">Boquerón, higos y payoyo</h3>
-      <span class="card-price">5 €</span>
-      <h3 class="card-name" data-i18n="menu-name-3" style="margin-top:14px;">Tartar de ternera</h3>
-      <span class="card-price">5 €</span>
+      <span class="card-tag" data-i18n="md-snacks">Snacks</span>
+      <h3 class="card-name" data-i18n="d-cappuccino">Cappuccino de setas y parmesano</h3>
+      <h3 class="card-name" data-i18n="d-tartar" style="margin-top:14px;">Tartar de ternera</h3>
     </div>
 
-    <!-- Entrantes -->
     <div class="menu-card">
-      <span class="card-tag">Entrantes</span>
-      <h3 class="card-name" data-i18n="menu-name-4">Ceviche de pargo, leche de tigre de ají amarillo</h3>
-      <p class="card-desc" data-i18n="menu-desc-4">Fresco, cítrico, con el picor justo.</p>
-      <span class="card-price">23 €</span>
-      <h3 class="card-name" data-i18n="menu-name-5" style="margin-top:14px;">Aguacate asado, kimchi, crema ácida y sandía encurtida</h3>
-      <p class="card-desc" data-i18n="menu-desc-5">Textura cremosa con un contraste dulce y ácido.</p>
-      <span class="card-price">23 €</span>
+      <span class="card-tag" data-i18n="md-entrantes">Entrantes a elección</span>
+      <h3 class="card-name" data-i18n="d-ceviche">Ceviche de pargo, leche de tigre de ají amarillo</h3>
+      <p class="card-desc" data-i18n="md-o">o</p>
+      <h3 class="card-name" data-i18n="d-aguacate">Aguacate asado, crema ácida, sandía encurtida y kimchi</h3>
     </div>
 
-    <!-- Principales -->
     <div class="menu-card">
-      <span class="card-tag">Principales</span>
-      <h3 class="card-name" data-i18n="menu-name-6">Trucha, fumet de mejillones y huevas de trucha</h3>
-      <p class="card-desc" data-i18n="menu-desc-6">Del río al plato, con profundidad de mar.</p>
-      <span class="card-price">28 €</span>
-      <h3 class="card-name" data-i18n="menu-name-7" style="margin-top:14px;">Pato, foie gras y emulsión de chimichurri</h3>
-      <p class="card-desc" data-i18n="menu-desc-7">Intenso, con un toque herbal que lo equilibra.</p>
-      <span class="card-price">28 €</span>
+      <span class="card-tag" data-i18n="md-entre">Entre platos</span>
+      <h3 class="card-name" data-i18n="d-ragout">Ragout de lentejas</h3>
+      <p class="card-desc" data-i18n="md-o2">o</p>
+      <h3 class="card-name" data-i18n="d-remolacha">Remolacha asada y tapenade</h3>
     </div>
 
-    <!-- Acompañamientos -->
     <div class="menu-card">
-      <span class="card-tag">Acompañamiento</span>
-      <h3 class="card-name" data-i18n="menu-name-9">Tomates encurtidos</h3>
-      <span class="card-price">7 €</span>
-      <h3 class="card-name" data-i18n="menu-name-8" style="margin-top:14px;">Risotto de trigo y calabacín</h3>
+      <span class="card-tag" data-i18n="md-principal">Principal a elección</span>
+      <h3 class="card-name" data-i18n="d-pesca">Pesca del día, bisque y pinza de bogavante</h3>
+      <p class="card-desc" data-i18n="md-o3">o</p>
+      <h3 class="card-name" data-i18n="d-pato">Pato, foie gras y cremoso de humita</h3>
+      <p class="card-desc" data-i18n="md-acomp">Acompañado de topinambur gratinado</p>
+    </div>
+
+    <div class="menu-card">
+      <span class="card-tag" data-i18n="tag-postre">Postre</span>
+      <h3 class="card-name" data-i18n="d-nameraka">Nameraka de yogur y lima, crumble de chocolate blanco, helado de mango</h3>
+    </div>
+
+  </div>
+
+  <h2 class="section-title" id="carta" data-i18n="menu-title" style="margin-top:64px;">Carta</h2>
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <span class="card-tag" data-i18n="c-tapeo">Tapeo</span>
+      <h3 class="card-name" data-i18n="d-cappuccino">Cappuccino de setas y parmesano</h3>
       <span class="card-price">8 €</span>
-      <h3 class="card-name" data-i18n="menu-name-10" style="margin-top:14px;">Maíz gratinado</h3>
-      <span class="card-price">12 €</span>
+      <h3 class="card-name" data-i18n="d-tartar" style="margin-top:14px;">Tartar de ternera</h3>
+      <span class="card-price">8 €</span>
+      <h3 class="card-name" data-i18n="d-ragout" style="margin-top:14px;">Ragout de lentejas</h3>
+      <span class="card-price">10 €</span>
+      <h3 class="card-name" data-i18n="d-topinambur" style="margin-top:14px;">Topinambur gratinado</h3>
+      <span class="card-price">10 €</span>
+      <h3 class="card-name" data-i18n="d-remolacha" style="margin-top:14px;">Remolacha asada y tapenade</h3>
+      <span class="card-price">10 €</span>
     </div>
 
-    <!-- Postre -->
     <div class="menu-card">
-      <span class="card-tag">Postre</span>
-      <h3 class="card-name">Nameraka de yogur y lima, crumble de chocolate blanco, helado de mango</h3>
-      <p class="card-desc" data-i18n="menu-desc-10">El cierre dulce, fresco y cremoso.</p>
+      <span class="card-tag" data-i18n="c-entrantes">Entrantes</span>
+      <h3 class="card-name" data-i18n="d-ceviche">Ceviche de pargo, leche de tigre de ají amarillo</h3>
+      <span class="card-price">23 €</span>
+      <h3 class="card-name" data-i18n="d-aguacate" style="margin-top:14px;">Aguacate asado, crema ácida, sandía encurtida y kimchi</h3>
+      <span class="card-price">19 €</span>
+    </div>
+
+    <div class="menu-card">
+      <span class="card-tag" data-i18n="c-principales">Principales</span>
+      <h3 class="card-name" data-i18n="d-pesca">Pesca del día, bisque y pinza de bogavante</h3>
+      <span class="card-price">32 €</span>
+      <h3 class="card-name" data-i18n="d-pato" style="margin-top:14px;">Pato, foie gras y cremoso de humita</h3>
+      <span class="card-price">28 €</span>
+    </div>
+
+    <div class="menu-card">
+      <span class="card-tag" data-i18n="tag-postre">Postre</span>
+      <h3 class="card-name" data-i18n="d-nameraka">Nameraka de yogur y lima, crumble de chocolate blanco, helado de mango</h3>
       <span class="card-price">12 €</span>
     </div>
 
@@ -370,7 +394,33 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
     "intro-eyebrow": {es:"NOOK by Emi Schobert", en:"NOOK by Emi Schobert"},
     "intro-title": {es:"La misma cocina,<br><em>una nueva propuesta.</em>", en:"The same kitchen,<br><em>a new chapter.</em>"},
     "intro-body": {es:"Un pequeño refugio pensado para compartir y conectar. Identidad propia en el centro de la ciudad.", en:"A small hideaway made for sharing and connecting. A place with its own identity in the heart of the city."},
-    "btn-menu": {es:"Ver la carta", en:"View the menu"},
+    "btn-menu": {es:"Ver la carta", en:"À la carte"},
+    "md-title": {es:"Menú degustación", en:"Tasting menu"},
+    "md-tag": {es:"Menú by Emi Schobert", en:"Menu by Emi Schobert"},
+    "md-name": {es:"Menú degustación", en:"Tasting menu"},
+    "md-desc": {es:"Cada menú está pensado para una persona. Agua y café incluidos.", en:"Each menu is designed for one person. Water and coffee included."},
+    "md-price": {es:"72 € por persona", en:"€72 per person"},
+    "md-snacks": {es:"Snacks", en:"Snacks"},
+    "md-entrantes": {es:"Entrantes a elección", en:"Choice of starter"},
+    "md-entre": {es:"Entre platos", en:"In between"},
+    "md-principal": {es:"Principal a elección", en:"Choice of main"},
+    "md-acomp": {es:"Acompañado de topinambur gratinado", en:"Served with Jerusalem artichoke gratin"},
+    "md-o": {es:"o", en:"or"}, "md-o2": {es:"o", en:"or"}, "md-o3": {es:"o", en:"or"},
+    "btn-degustacion": {es:"Menú degustación", en:"Tasting menu"},
+    "c-tapeo": {es:"Tapeo", en:"Small plates"},
+    "c-entrantes": {es:"Entrantes", en:"Starters"},
+    "c-principales": {es:"Principales", en:"Mains"},
+    "d-cappuccino": {es:"Cappuccino de setas y parmesano", en:"Mushroom and parmesan cappuccino"},
+    "d-tartar": {es:"Tartar de ternera", en:"Beef tartare"},
+    "d-ceviche": {es:"Ceviche de pargo, leche de tigre de ají amarillo", en:"Snapper ceviche, yellow chilli tiger's milk"},
+    "d-aguacate": {es:"Aguacate asado, crema ácida, sandía encurtida y kimchi", en:"Roasted avocado, sour cream, pickled watermelon and kimchi"},
+    "d-ragout": {es:"Ragout de lentejas", en:"Lentil ragout"},
+    "d-remolacha": {es:"Remolacha asada y tapenade", en:"Roasted beetroot and tapenade"},
+    "d-topinambur": {es:"Topinambur gratinado", en:"Jerusalem artichoke gratin"},
+    "d-pesca": {es:"Pesca del día, bisque y pinza de bogavante", en:"Catch of the day, bisque and lobster claw"},
+    "d-pato": {es:"Pato, foie gras y cremoso de humita", en:"Duck, foie gras and creamy humita"},
+    "d-nameraka": {es:"Nameraka de yogur y lima, crumble de chocolate blanco, helado de mango", en:"Yogurt and lime nameraka, white chocolate crumble, mango ice cream"},
+
     "btn-space": {es:"Conocer el espacio", en:"Discover the place"},
     "gallery-title": {es:"El espacio", en:"The place"},
     "menu-eyebrow": {es:"Menú & Carta", en:"Menu & À la carte"},
