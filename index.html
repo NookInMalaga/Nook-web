@@ -145,7 +145,7 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
 .menu-item:first-of-type{margin-top:0;}
 .menu-item .card-name{margin-bottom:0;}
 .menu-item .card-price{margin-top:0;flex-shrink:0;}
-@media(min-width:769px){.menu-grid.deg{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;grid-template-areas:"tall snacks entrantes" "entre principal postre";}.menu-grid.deg .menu-card.tall{grid-row:auto;justify-content:center;}.menu-grid.deg .menu-card.tall .card-name{font-size:30px;}}
+@media(min-width:769px){.menu-grid.deg{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;grid-template-areas:"tall tall tall" "snacks entrantes entre" "principal postre postre";}.menu-grid.deg .menu-card.tall{grid-row:auto;flex-direction:row;align-items:center;justify-content:space-between;gap:48px;padding:32px 36px;}.menu-grid.deg .menu-card.tall .card-name{font-size:30px;margin-bottom:0;}.menu-grid.deg .menu-card.tall .card-desc{border-top:none;padding-top:0;max-width:360px;margin:0;}.menu-grid.deg .menu-card.tall .card-price{margin-top:0;font-size:24px;white-space:nowrap;}}
 </style>
 </head>
 <body>
@@ -201,8 +201,8 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
   <div class="menu-grid deg">
 
     <div class="menu-card tall" style="grid-area:tall;">
-      <span class="card-tag" data-i18n="md-tag">Menú by Emi Schobert</span>
-      <h3 class="card-name" data-i18n="md-name">Menú degustación</h3>
+      <div class="band-title"><span class="card-tag" data-i18n="md-tag">Menú by Emi Schobert</span>
+      <h3 class="card-name" data-i18n="md-name">Menú degustación</h3></div>
       <p class="card-desc" data-i18n="md-desc">Cada menú está pensado para una persona. Agua y café incluidos.</p>
       <span class="card-price" data-i18n="md-price">72 por persona</span>
     </div>
