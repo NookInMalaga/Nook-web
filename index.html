@@ -145,6 +145,7 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
 .menu-item:first-of-type{margin-top:0;}
 .menu-item .card-name{margin-bottom:0;}
 .menu-item .card-price{margin-top:0;flex-shrink:0;}
+@media(min-width:769px){.menu-grid.deg{grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto auto;grid-template-areas:"tall snacks entre" "tall entrantes principal" "tall postre postre";}}
 </style>
 </head>
 <body>
@@ -197,36 +198,36 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
 <section id="menu">
   <span class="section-eyebrow" data-i18n="menu-eyebrow">Menú &amp; Carta</span>
   <h2 class="section-title" id="menu-degustacion" data-i18n="md-title">Menú degustación</h2>
-  <div class="menu-grid">
+  <div class="menu-grid deg">
 
-    <div class="menu-card tall">
+    <div class="menu-card tall" style="grid-area:tall;">
       <span class="card-tag" data-i18n="md-tag">Menú by Emi Schobert</span>
       <h3 class="card-name" data-i18n="md-name">Menú degustación</h3>
       <p class="card-desc" data-i18n="md-desc">Cada menú está pensado para una persona. Agua y café incluidos.</p>
       <span class="card-price" data-i18n="md-price">72 por persona</span>
     </div>
 
-    <div class="menu-card">
+    <div class="menu-card" style="grid-area:snacks;">
       <span class="card-tag" data-i18n="md-snacks">Snacks</span>
       <h3 class="card-name" data-i18n="d-cappuccino">Cappuccino de setas y parmesano</h3>
       <h3 class="card-name" data-i18n="d-tartar" style="margin-top:14px;">Tartar de ternera</h3>
     </div>
 
-    <div class="menu-card">
+    <div class="menu-card" style="grid-area:entrantes;">
       <span class="card-tag" data-i18n="md-entrantes">Entrantes a elección</span>
       <h3 class="card-name" data-i18n="d-ceviche">Ceviche de pargo, leche de tigre de ají amarillo</h3>
       <p class="card-desc" data-i18n="md-o">o</p>
       <h3 class="card-name" data-i18n="d-aguacate">Aguacate asado, crema ácida, sandía encurtida y kimchi</h3>
     </div>
 
-    <div class="menu-card">
+    <div class="menu-card" style="grid-area:entre;">
       <span class="card-tag" data-i18n="md-entre">Entre platos</span>
       <h3 class="card-name" data-i18n="d-ragout">Ragout de lentejas</h3>
       <p class="card-desc" data-i18n="md-o2">o</p>
       <h3 class="card-name" data-i18n="d-remolacha">Remolacha asada y tapenade</h3>
     </div>
 
-    <div class="menu-card">
+    <div class="menu-card" style="grid-area:principal;">
       <span class="card-tag" data-i18n="md-principal">Principal a elección</span>
       <h3 class="card-name" data-i18n="d-pesca">Pesca del día, bisque y pinza de bogavante</h3>
       <p class="card-desc" data-i18n="md-o3">o</p>
@@ -234,7 +235,7 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
       <p class="card-desc" data-i18n="md-acomp">Acompañado de topinambur gratinado</p>
     </div>
 
-    <div class="menu-card">
+    <div class="menu-card" style="grid-area:postre;">
       <span class="card-tag" data-i18n="tag-postre">Postre</span>
       <h3 class="card-name" data-i18n="d-nameraka">Nameraka de yogur y lima, crumble de chocolate blanco, helado de mango</h3>
     </div>
