@@ -141,6 +141,10 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
   .nav-links a{font-size:10px;}
   nav{padding:14px 18px;}
 }
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;}
+.menu-item:first-of-type{margin-top:0;}
+.menu-item .card-name{margin-bottom:0;}
+.menu-item .card-price{margin-top:0;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -161,7 +165,7 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
 </section>
 
 <div class="intro">
-  <h2 class="intro-title" data-i18n="intro-title">La misma cocina,<br><em>una nueva propuesta.</em></h2>
+  <h2 class="intro-title" data-i18n="intro-title">La misma filosofía,<br><em>una nueva propuesta.</em></h2>
   <p class="intro-body" data-i18n="intro-body">Un pequeño refugio pensado para compartir y conectar. Identidad propia en el centro de la ciudad.</p>
   <div class="btn-row">
     <a href="#menu-degustacion" class="btn-fill" data-i18n="btn-degustacion">Menú degustación</a>
@@ -199,7 +203,7 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
       <span class="card-tag" data-i18n="md-tag">Menú by Emi Schobert</span>
       <h3 class="card-name" data-i18n="md-name">Menú degustación</h3>
       <p class="card-desc" data-i18n="md-desc">Cada menú está pensado para una persona. Agua y café incluidos.</p>
-      <span class="card-price" data-i18n="md-price">72 € por persona</span>
+      <span class="card-price" data-i18n="md-price">72 por persona</span>
     </div>
 
     <div class="menu-card">
@@ -242,38 +246,28 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
 
     <div class="menu-card">
       <span class="card-tag" data-i18n="c-tapeo">Tapeo</span>
-      <h3 class="card-name" data-i18n="d-cappuccino">Cappuccino de setas y parmesano</h3>
-      <span class="card-price">8 €</span>
-      <h3 class="card-name" data-i18n="d-tartar" style="margin-top:14px;">Tartar de ternera</h3>
-      <span class="card-price">8 €</span>
-      <h3 class="card-name" data-i18n="d-ragout" style="margin-top:14px;">Ragout de lentejas</h3>
-      <span class="card-price">10 €</span>
-      <h3 class="card-name" data-i18n="d-topinambur" style="margin-top:14px;">Topinambur gratinado</h3>
-      <span class="card-price">10 €</span>
-      <h3 class="card-name" data-i18n="d-remolacha" style="margin-top:14px;">Remolacha asada y tapenade</h3>
-      <span class="card-price">10 €</span>
+      <div class="menu-item"><h3 class="card-name" data-i18n="d-cappuccino">Cappuccino de setas y parmesano</h3><span class="card-price">8</span></div>
+      <div class="menu-item"><h3 class="card-name" data-i18n="d-tartar">Tartar de ternera</h3><span class="card-price">8</span></div>
+      <div class="menu-item"><h3 class="card-name" data-i18n="d-ragout">Ragout de lentejas</h3><span class="card-price">10</span></div>
+      <div class="menu-item"><h3 class="card-name" data-i18n="d-topinambur">Topinambur gratinado</h3><span class="card-price">10</span></div>
+      <div class="menu-item"><h3 class="card-name" data-i18n="d-remolacha">Remolacha asada y tapenade</h3><span class="card-price">10</span></div>
     </div>
 
     <div class="menu-card">
       <span class="card-tag" data-i18n="c-entrantes">Entrantes</span>
-      <h3 class="card-name" data-i18n="d-ceviche">Ceviche de pargo, leche de tigre de ají amarillo</h3>
-      <span class="card-price">23 €</span>
-      <h3 class="card-name" data-i18n="d-aguacate" style="margin-top:14px;">Aguacate asado, crema ácida, sandía encurtida y kimchi</h3>
-      <span class="card-price">19 €</span>
+      <div class="menu-item"><h3 class="card-name" data-i18n="d-ceviche">Ceviche de pargo, leche de tigre de ají amarillo</h3><span class="card-price">23</span></div>
+      <div class="menu-item"><h3 class="card-name" data-i18n="d-aguacate">Aguacate asado, crema ácida, sandía encurtida y kimchi</h3><span class="card-price">19</span></div>
     </div>
 
     <div class="menu-card">
       <span class="card-tag" data-i18n="c-principales">Principales</span>
-      <h3 class="card-name" data-i18n="d-pesca">Pesca del día, bisque y pinza de bogavante</h3>
-      <span class="card-price">32 €</span>
-      <h3 class="card-name" data-i18n="d-pato" style="margin-top:14px;">Pato, foie gras y cremoso de humita</h3>
-      <span class="card-price">28 €</span>
+      <div class="menu-item"><h3 class="card-name" data-i18n="d-pesca">Pesca del día, bisque y pinza de bogavante</h3><span class="card-price">32</span></div>
+      <div class="menu-item"><h3 class="card-name" data-i18n="d-pato">Pato, foie gras y cremoso de humita</h3><span class="card-price">28</span></div>
     </div>
 
     <div class="menu-card">
       <span class="card-tag" data-i18n="tag-postre">Postre</span>
-      <h3 class="card-name" data-i18n="d-nameraka">Nameraka de yogur y lima, crumble de chocolate blanco, helado de mango</h3>
-      <span class="card-price">12 €</span>
+      <div class="menu-item"><h3 class="card-name" data-i18n="d-nameraka">Nameraka de yogur y lima, crumble de chocolate blanco, helado de mango</h3><span class="card-price">12</span></div>
     </div>
 
   </div>
@@ -392,14 +386,14 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
     "nav-contact": {es:"Contacto", en:"Contact"},
     "nav-reservas": {es:"Reservas", en:"Book a table"},
     "intro-eyebrow": {es:"NOOK by Emi Schobert", en:"NOOK by Emi Schobert"},
-    "intro-title": {es:"La misma cocina,<br><em>una nueva propuesta.</em>", en:"The same kitchen,<br><em>a new chapter.</em>"},
+    "intro-title": {es:"La misma filosofía,<br><em>una nueva propuesta.</em>", en:"The same philosophy,<br><em>a new chapter.</em>"},
     "intro-body": {es:"Un pequeño refugio pensado para compartir y conectar. Identidad propia en el centro de la ciudad.", en:"A small hideaway made for sharing and connecting. A place with its own identity in the heart of the city."},
     "btn-menu": {es:"Ver la carta", en:"À la carte"},
     "md-title": {es:"Menú degustación", en:"Tasting menu"},
     "md-tag": {es:"Menú by Emi Schobert", en:"Menu by Emi Schobert"},
     "md-name": {es:"Menú degustación", en:"Tasting menu"},
     "md-desc": {es:"Cada menú está pensado para una persona. Agua y café incluidos.", en:"Each menu is designed for one person. Water and coffee included."},
-    "md-price": {es:"72 € por persona", en:"€72 per person"},
+    "md-price": {es:"72 por persona", en:"72 per person"},
     "md-snacks": {es:"Snacks", en:"Snacks"},
     "md-entrantes": {es:"Entrantes a elección", en:"Choice of starter"},
     "md-entre": {es:"Entre platos", en:"In between"},
