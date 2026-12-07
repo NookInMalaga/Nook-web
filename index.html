@@ -137,9 +137,11 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
   .footer-top{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;}
 }
 @media(max-width:768px){
-  .nav-links{display:flex;gap:14px;}
-  .nav-links a{font-size:10px;}
-  nav{padding:14px 18px;}
+  .nav-links{display:flex;gap:10px;align-items:center;}
+  .nav-links a{font-size:9.5px;letter-spacing:.06em;white-space:nowrap;}
+  .nav-logo img{height:42px;}
+  nav{padding:10px 14px;}
+  #langToggle{padding:3px 7px !important;font-size:9px !important;}
 }
 .menu-item{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;}
 .menu-item:first-of-type{margin-top:0;}
@@ -158,6 +160,16 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
 footer .social-icons a{color:rgba(229,226,217,.82);}
 footer .social-icons{margin-top:16px;}
 @media(min-width:769px){.reserva-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:start;}}
+
+.contact-modal{position:fixed;inset:0;background:rgba(46,44,43,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;}
+.contact-modal[hidden]{display:none;}
+.cm-box{background:var(--cream);max-width:440px;width:100%;padding:40px 32px 32px;position:relative;}
+.cm-close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:28px;line-height:1;cursor:pointer;color:var(--gray-dark);}
+.cm-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:30px;color:var(--ink);margin:0 0 20px;}
+.cm-option{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px solid rgba(96,92,85,.15);text-decoration:none;color:var(--ink);}
+.cm-option span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;}
+.cm-option em{font-style:normal;font-size:13px;color:var(--text-muted);}
+.cm-note{font-size:12px;color:var(--text-muted);margin-top:16px;padding-top:14px;border-top:1px solid rgba(96,92,85,.15);line-height:1.6;}
 </style>
 </head>
 <body>
@@ -167,7 +179,7 @@ footer .social-icons{margin-top:16px;}
   <ul class="nav-links">
     <li><a href="#menu" style="color:var(--ink);font-weight:500;" data-i18n="nav-menu">Menú</a></li>
     <li><a href="#nosotros" data-i18n="nav-chef">El chef</a></li>
-    <li><a href="#reservas" data-i18n="nav-contact">Contacto</a></li>
+    <li><a href="#contacto" id="openContact" data-i18n="nav-contact">Contacto</a></li>
     <li><a href="#reservas" style="color:var(--ink);font-weight:500;letter-spacing:.1em;" data-i18n="nav-reservas">Reservas</a></li>
     <li><button id="langToggle" type="button" style="background:none;border:1px solid rgba(96,92,85,.3);padding:4px 10px;font-size:10px;letter-spacing:.08em;cursor:pointer;color:var(--gray);">EN</button></li>
   </ul>
@@ -343,6 +355,11 @@ footer .social-icons{margin-top:16px;}
     <div class="social-icons"><a href="https://instagram.com/restaurante_nook" target="_blank" rel="noopener" aria-label="Instagram @restaurante_nook"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d34414166-Reviews-Nook-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="13" r="3.6"/><circle cx="17" cy="13" r="3.6"/><circle cx="7" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="17" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="M3 8.5h18M12 8.5l-1.6 2.2M12 8.5l1.6 2.2M10.4 16.2 12 18l1.6-1.8"/></svg></a></div>
   </div>
   <div class="info-block">
+    <p class="info-label" data-i18n="footer-contact">Contacto</p>
+    <p class="info-value"><a href="mailto:nookinmalaga@gmail.com">nookinmalaga@gmail.com</a></p>
+    <p class="info-sub" data-i18n="info-nophone">Sin atención telefónica: te respondemos por email o Instagram.</p>
+  </div>
+  <div class="info-block">
     <p class="info-label" data-i18n="info-reviews">Tu opinión</p>
     <p class="info-value"><a href="https://g.page/r/CT3JWSBQpJwmEBM/review" target="_blank" rel="noopener" data-i18n="info-reviews-cta">¿Nos visitaste? Cuéntanos →</a></p>
   </div>
@@ -350,6 +367,33 @@ footer .social-icons{margin-top:16px;}
   </div>
 </section>
 
+
+
+<div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" hidden>
+  <div class="cm-box">
+    <button type="button" class="cm-close" id="closeContact" aria-label="Cerrar">×</button>
+    <span class="section-eyebrow" data-i18n="cm-eyebrow">Contacto</span>
+    <h2 class="cm-title" id="cmTitle" data-i18n="cm-title">¿Cómo podemos ayudarte?</h2>
+    <a class="cm-option" href="#reservas" data-close><span data-i18n="cm-book">Reservar una mesa</span><em data-i18n="cm-book-sub">Disponibilidad al momento</em></a>
+    <a class="cm-option" href="mailto:nookinmalaga@gmail.com"><span data-i18n="cm-mail">Escríbenos</span><em>nookinmalaga@gmail.com</em></a>
+    <a class="cm-option" href="https://ig.me/m/restaurante_nook" target="_blank" rel="noopener"><span data-i18n="cm-ig">Mensaje por Instagram</span><em>@restaurante_nook</em></a>
+    <a class="cm-option" href="https://www.google.com/maps/place/Nook+Restaurante/@36.7197116,-4.4230216,17z/data=!3m1!4b1!4m6!3m5!1s0xd72f7894a3b8d1b:0x269ca4502059c93d!8m2!3d36.7197116!4d-4.4204467!16s%2Fg%2F11zgqbsc3x" target="_blank" rel="noopener"><span data-i18n="cm-map">Cómo llegar</span><em>Calle Strachan, 11 · Málaga</em></a>
+    <p class="cm-note" data-i18n="cm-note">No disponemos de atención telefónica. Te respondemos por email o Instagram.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('contactModal'),o=document.getElementById('openContact'),c=document.getElementById('closeContact');
+  if(!m||!o) return;
+  function open(e){e.preventDefault();m.hidden=false;document.body.style.overflow='hidden';}
+  function close(){m.hidden=true;document.body.style.overflow='';}
+  o.addEventListener('click',open);
+  c.addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m) close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden) close();});
+  var links=m.querySelectorAll('[data-close]');for(var i=0;i<links.length;i++){links[i].addEventListener('click',close);}
+})();
+</script>
 
 <footer>
   <div class="footer-top">
@@ -478,7 +522,16 @@ footer .social-icons{margin-top:16px;}
     "info-where": {es:"Dónde estamos", en:"Where we are"},
     "info-where-sub": {es:"Centro histórico · Málaga", en:"Historic centre · Málaga"},
     "info-hours": {es:"Horario", en:"Hours"},
-    "info-hours-sub": {es:"13:00 – 16:00 · 19:00 – 22:00<br>Martes a jueves cerrado<br>Reservas: nookinmalaga@gmail.com", en:"1:00pm – 4:00pm · 7:00pm – 10:00pm<br>Closed Tuesday to Thursday<br>Bookings: nookinmalaga@gmail.com"},
+    "info-hours-sub": {es:"13:00 – 16:00 · 19:00 – 22:00<br>Martes a jueves cerrado", en:"1:00pm – 4:00pm · 7:00pm – 10:00pm<br>Closed Tuesday to Thursday"},
+    "cm-eyebrow": {es:"Contacto", en:"Contact"},
+    "cm-title": {es:"¿Cómo podemos ayudarte?", en:"How can we help?"},
+    "cm-book": {es:"Reservar una mesa", en:"Book a table"},
+    "cm-book-sub": {es:"Disponibilidad al momento", en:"Live availability"},
+    "cm-mail": {es:"Escríbenos", en:"Email us"},
+    "cm-ig": {es:"Mensaje por Instagram", en:"Message us on Instagram"},
+    "cm-map": {es:"Cómo llegar", en:"Directions"},
+    "cm-note": {es:"No disponemos de atención telefónica. Te respondemos por email o Instagram.", en:"We don't take phone calls. We'll reply by email or Instagram."},
+    "info-nophone": {es:"Sin atención telefónica: te respondemos por email o Instagram.", en:"No phone line: we reply by email or Instagram."},
     "info-follow": {es:"Síguenos", en:"Follow along"},
     "info-reviews": {es:"Tu opinión", en:"Your thoughts"},
     "info-reviews-cta": {es:"¿Nos visitaste? Cuéntanos →", en:"Been to see us? Tell us →"},
