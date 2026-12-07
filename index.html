@@ -148,6 +148,16 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
 @media(min-width:769px){.menu-grid.deg{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;grid-template-areas:"tall snacks entrantes" "entre principal postre";}.menu-grid.deg .menu-card.tall{grid-row:auto;justify-content:center;}.menu-grid.deg .menu-card.tall .card-name{font-size:30px;}}
 .menu-grid.carta .card-tag{font-size:12px;letter-spacing:.22em;color:var(--ink);font-weight:500;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(96,92,85,.3);}
 @media(min-width:769px){.menu-grid.carta .card-tag{font-size:13px;}}
+
+.reserva-wrap{display:flex;flex-direction:column;gap:32px;}
+.reserva-wrap .info-row{display:block;}
+.reserva-wrap .info-block{padding:20px 0;border-right:none;border-left:none;}
+.reserva-wrap .info-row{border:none;}
+.social-icons{display:flex;gap:16px;align-items:center;margin-top:6px;}
+.social-icons a{color:var(--ink);display:inline-flex;}
+footer .social-icons a{color:rgba(229,226,217,.82);}
+footer .social-icons{margin-top:16px;}
+@media(min-width:769px){.reserva-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:start;}}
 </style>
 </head>
 <body>
@@ -297,6 +307,8 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
 <section id="reservas" style="padding:64px 24px;background:var(--cream-mid);">
   <span class="section-eyebrow" data-i18n="nav-reservas">Reservas</span>
   <h2 class="section-title" style="margin-bottom:32px;">Reserva tu mesa</h2>
+  <div class="reserva-wrap">
+  <div class="reserva-widget">
   <script type="text/javascript" src="https://www.covermanager.com/js/iframeResizer/iframeResizer.min.js"></script>
   <div id="covermanager-es">
     <iframe id="restaurante-nook-malaga" title="Reservas"
@@ -312,9 +324,8 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
       onload="if(typeof iFrameResize==='function') iFrameResize();">
     </iframe>
   </div>
-</section>
-
-<div class="info-row" id="contacto">
+  </div>
+  <div class="info-row" id="contacto">
   <div class="info-block">
     <p class="info-label" data-i18n="info-where">Dónde estamos</p>
     <a href="https://www.google.com/maps/place/Nook+Restaurante/@36.7197116,-4.4230216,17z/data=!3m1!4b1!4m6!3m5!1s0xd72f7894a3b8d1b:0x269ca4502059c93d!8m2!3d36.7197116!4d-4.4204467!16s%2Fg%2F11zgqbsc3x" target="_blank" style="text-decoration:none;color:inherit;">
@@ -329,14 +340,16 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
   </div>
   <div class="info-block">
     <p class="info-label" data-i18n="info-follow">Síguenos</p>
-    <p class="info-value">Instagram</p>
-    <p class="info-sub"><a href="https://instagram.com/restaurante_nook" target="_blank" style="color:var(--gray);">@restaurante_nook</a><br><a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d34414166-Reviews-Nook-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" style="color:var(--gray);">TripAdvisor</a></p>
+    <div class="social-icons"><a href="https://instagram.com/restaurante_nook" target="_blank" rel="noopener" aria-label="Instagram @restaurante_nook"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d34414166-Reviews-Nook-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="13" r="3.6"/><circle cx="17" cy="13" r="3.6"/><circle cx="7" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="17" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="M3 8.5h18M12 8.5l-1.6 2.2M12 8.5l1.6 2.2M10.4 16.2 12 18l1.6-1.8"/></svg></a></div>
   </div>
   <div class="info-block">
     <p class="info-label" data-i18n="info-reviews">Reseñas</p>
     <p class="info-value"><a href="https://g.page/r/CT3JWSBQpJwmEBM/review" target="_blank" rel="noopener" data-i18n="info-reviews-cta">Déjanos tu reseña en Google →</a></p>
   </div>
 </div>
+  </div>
+</section>
+
 
 <footer>
   <div class="footer-top">
@@ -349,10 +362,9 @@ footer{background:var(--ink);padding:48px 24px 28px;color:#E5E2D9;}
       <p class="footer-sub" style="margin-bottom:16px;" data-i18n="footer-contact">Contacto</p>
       <ul class="footer-links">
         <li><a href="mailto:nookinmalaga@gmail.com">nookinmalaga@gmail.com</a></li>
-        <li><a href="https://instagram.com/restaurante_nook" target="_blank">@restaurante_nook</a></li>
         <li><a href="https://g.page/r/CT3JWSBQpJwmEBM/review" target="_blank" rel="noopener" data-i18n="footer-reviews">Reseñas en Google</a></li>
-        <li><a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d34414166-Reviews-Nook-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener">TripAdvisor</a></li>
       </ul>
+      <div class="social-icons"><a href="https://instagram.com/restaurante_nook" target="_blank" rel="noopener" aria-label="Instagram @restaurante_nook"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d34414166-Reviews-Nook-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="13" r="3.6"/><circle cx="17" cy="13" r="3.6"/><circle cx="7" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="17" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="M3 8.5h18M12 8.5l-1.6 2.2M12 8.5l1.6 2.2M10.4 16.2 12 18l1.6-1.8"/></svg></a></div>
     </div>
   </div>
   <div class="footer-bottom">
