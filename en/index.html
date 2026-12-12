@@ -258,7 +258,7 @@ footer .social-icons{margin-top:16px;}
 @media(min-width:769px){.reserva-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:start;}}
 
 .contact-modal{position:fixed;inset:0;background:rgba(46,44,43,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;}
-.contact-modal[hidden]{display:none;}
+.faq-box{max-width:560px;max-height:85vh;overflow-y:auto;padding-bottom:24px;} .faq-box .faq-list{margin:20px 0 0;max-width:none;} .contact-modal[hidden]{display:none;}
 .cm-box{background:var(--cream);max-width:440px;width:100%;padding:40px 32px 32px;position:relative;}
 .cm-close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:28px;line-height:1;cursor:pointer;color:var(--gray-dark);}
 .cm-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:30px;color:var(--ink);margin:0 0 20px;}
@@ -485,19 +485,7 @@ footer .social-icons{margin-top:16px;}
 
 
 
-<section id="preguntas" class="faq">
-  <h2 class="section-title" data-i18n="faq-title">FAQ</h2>
-  <div class="faq-list">
-    <details class="faq-item"><summary data-i18n="faq-q1">Do I need to book?</summary><p data-i18n="faq-a1">We recommend booking online, but walk-ins are welcome, subject to availability.</p></details>
-    <details class="faq-item"><summary data-i18n="faq-q2">Can I book by phone?</summary><p data-i18n="faq-a2">We don't take phone calls. Book online and, for any questions, email us at nookinmalaga@gmail.com or message us on Instagram.</p></details>
-    <details class="faq-item"><summary data-i18n="faq-q3">When is Nook open?</summary><p data-i18n="faq-a3">Friday to Monday, 13:00–16:00 and 19:00–22:00. Closed Tuesday to Thursday.</p></details>
-    <details class="faq-item"><summary data-i18n="faq-q4">How much is the tasting menu?</summary><p data-i18n="faq-a4">€72 per person, water and coffee included. You can also order à la carte.</p></details>
-    <details class="faq-item"><summary data-i18n="faq-q5">Who is the chef?</summary><p data-i18n="faq-a5">Emi Schobert, chef of Blossom (1 MICHELIN Star). Nook is at Calle Strachan 11, the house where Blossom was born.</p></details>
-    <details class="faq-item"><summary data-i18n="faq-q6">Is there a vegetarian option? What about allergies?</summary><p data-i18n="faq-a6">Yes. We have a vegetarian option and adapt dishes to allergies and intolerances. Please let us know when you book.</p></details>
-    <details class="faq-item"><summary data-i18n="faq-q7">Do you take groups?</summary><p data-i18n="faq-a7">Yes, groups of up to 8 people. To book, email us at nookinmalaga@gmail.com.</p></details>
-    <details class="faq-item"><summary data-i18n="faq-q8">Is there a terrace?</summary><p data-i18n="faq-a8">Yes, Nook has a terrace.</p></details>
-  </div>
-</section>
+
 
 <section id="ecosistema" class="eco">
   <h2 class="section-title" data-i18n="eco-title">Ecosystem</h2>
@@ -541,6 +529,36 @@ footer .social-icons{margin-top:16px;}
 })();
 </script>
 
+<div class="contact-modal faq-modal" id="faqModal" role="dialog" aria-modal="true" aria-labelledby="faqTitle" hidden>
+  <div class="cm-box faq-box" id="preguntas">
+    <button type="button" class="cm-close" id="closeFaq" aria-label="Close">×</button>
+    <h2 class="cm-title" id="faqTitle" data-i18n="faq-title">FAQ</h2>
+    <div class="faq-list">
+    <details class="faq-item"><summary data-i18n="faq-q1">Do I need to book?</summary><p data-i18n="faq-a1">We recommend booking online, but walk-ins are welcome, subject to availability.</p></details>
+    <details class="faq-item"><summary data-i18n="faq-q2">Can I book by phone?</summary><p data-i18n="faq-a2">We don't take phone calls. Book online and, for any questions, email us at nookinmalaga@gmail.com or message us on Instagram.</p></details>
+    <details class="faq-item"><summary data-i18n="faq-q3">When is Nook open?</summary><p data-i18n="faq-a3">Friday to Monday, 13:00–16:00 and 19:00–22:00. Closed Tuesday to Thursday.</p></details>
+    <details class="faq-item"><summary data-i18n="faq-q4">How much is the tasting menu?</summary><p data-i18n="faq-a4">€72 per person, water and coffee included. You can also order à la carte.</p></details>
+    <details class="faq-item"><summary data-i18n="faq-q5">Who is the chef?</summary><p data-i18n="faq-a5">Emi Schobert, chef of Blossom (1 MICHELIN Star). Nook is at Calle Strachan 11, the house where Blossom was born.</p></details>
+    <details class="faq-item"><summary data-i18n="faq-q6">Is there a vegetarian option? What about allergies?</summary><p data-i18n="faq-a6">Yes. We have a vegetarian option and adapt dishes to allergies and intolerances. Please let us know when you book.</p></details>
+    <details class="faq-item"><summary data-i18n="faq-q7">Do you take groups?</summary><p data-i18n="faq-a7">Yes, groups of up to 8 people. To book, email us at nookinmalaga@gmail.com.</p></details>
+    <details class="faq-item"><summary data-i18n="faq-q8">Is there a terrace?</summary><p data-i18n="faq-a8">Yes, Nook has a terrace.</p></details>
+  </div>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var m=document.getElementById('faqModal'),o=document.getElementById('openFaq'),c=document.getElementById('closeFaq');
+  if(!m||!o) return;
+  function open(e){if(e)e.preventDefault();m.hidden=false;document.body.style.overflow='hidden';}
+  function close(){m.hidden=true;document.body.style.overflow='';}
+  o.addEventListener('click',open);
+  c.addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m) close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden) close();});
+  if(location.hash==='#preguntas') open();
+});
+</script>
+
 <footer>
   <div class="footer-top">
     <div>
@@ -553,6 +571,7 @@ footer .social-icons{margin-top:16px;}
       <ul class="footer-links">
         <li><a href="mailto:nookinmalaga@gmail.com">nookinmalaga@gmail.com</a></li>
         <li><a href="https://g.page/r/CT3JWSBQpJwmEBM/review" target="_blank" rel="noopener" data-i18n="footer-reviews">Tell us about your visit</a></li>
+        <li><a href="#preguntas" id="openFaq" data-i18n="footer-faq">FAQ</a></li>
       </ul>
       <div class="social-icons"><a href="https://instagram.com/restaurante_nook" target="_blank" rel="noopener" aria-label="Instagram @restaurante_nook"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d34414166-Reviews-Nook-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="13" r="3.6"/><circle cx="17" cy="13" r="3.6"/><circle cx="7" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="17" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="M3 8.5h18M12 8.5l-1.6 2.2M12 8.5l1.6 2.2M10.4 16.2 12 18l1.6-1.8"/></svg></a></div>
     </div>
@@ -706,7 +725,8 @@ footer .social-icons{margin-top:16px;}
     "info-reviews-cta": {es:"¿Nos visitaste? Cuéntanos →", en:"Been to see us? Tell us →"},
     "footer-reviews": {es:"Cuéntanos tu visita", en:"Tell us about your visit"},
     "footer-desc": {es:"Un pequeño refugio pensado para compartir y conectar.", en:"A small refuge designed to share and connect."},
-    "footer-contact": {es:"Contacto", en:"Contact"}
+    "footer-contact": {es:"Contacto", en:"Contact"},
+    "footer-faq": {es:"Preguntas frecuentes", en:"FAQ"}
   };
 
   var currentLang = 'en';
