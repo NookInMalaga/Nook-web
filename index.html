@@ -529,6 +529,37 @@ document.addEventListener('DOMContentLoaded',function(){
       wrap.scrollLeft = wrap.scrollLeft - 260;
     });
   }
+
+  // Avance automático: una foto cada 4 s; al llegar al final vuelve al principio.
+  // Se pausa mientras el usuario interactúa, cuando la galería no está a la vista
+  // y si el sistema pide reducir el movimiento.
+  if (wrap && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var DELAY = 4000, RESUME = 8000;
+    var pausedUntil = 0, visible = true, hovering = false;
+    function step() {
+      var slide = wrap.querySelector('.gallery-slide');
+      return slide ? slide.getBoundingClientRect().width + 10 : 260;
+    }
+    function tick() {
+      if (!visible || hovering || document.hidden || Date.now() < pausedUntil) return;
+      var max = wrap.scrollWidth - wrap.clientWidth;
+      if (max <= 0) return;
+      if (wrap.scrollLeft >= max - 4) wrap.scrollTo({left: 0, behavior: 'smooth'});
+      else wrap.scrollBy({left: step(), behavior: 'smooth'});
+    }
+    function hold() { pausedUntil = Date.now() + RESUME; }
+    ['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach(function(ev) {
+      wrap.addEventListener(ev, hold, {passive: true});
+    });
+    if (nextBtn) nextBtn.addEventListener('click', hold);
+    if (prevBtn) prevBtn.addEventListener('click', hold);
+    wrap.addEventListener('mouseenter', function() { hovering = true; });
+    wrap.addEventListener('mouseleave', function() { hovering = false; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries) { visible = entries[0].isIntersecting; }, {threshold: 0.3}).observe(wrap);
+    }
+    setInterval(tick, DELAY);
+  }
 })();
 </script>
 
