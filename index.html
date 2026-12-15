@@ -532,24 +532,24 @@ document.addEventListener('DOMContentLoaded',function(){
     });
   }
 
-  // Avance automático: una foto cada 4 s; al llegar al final vuelve al principio.
-  // Se pausa mientras el usuario interactúa, cuando la galería no está a la vista
-  // y si el sistema pide reducir el movimiento.
-  if (wrap && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    var DELAY = 4000, RESUME = 8000;
-    var pausedUntil = 0, visible = true, hovering = false;
-    function step() {
-      var slide = wrap.querySelector('.gallery-slide');
-      return slide ? slide.getBoundingClientRect().width + 10 : 260;
-    }
-    function tick() {
-      if (!visible || hovering || document.hidden || Date.now() < pausedUntil) return;
-      var max = wrap.scrollWidth - wrap.clientWidth;
-      if (max <= 0) return;
-      if (wrap.scrollLeft >= max - 4) wrap.scrollTo({left: 0, behavior: 'smooth'});
-      else wrap.scrollBy({left: step(), behavior: 'smooth'});
-    }
-    function hold() { pausedUntil = Date.now() + RESUME; }
+  // Giro continuo: la tira de fotos avanza despacio y sin cortes (las fotos se
+  // duplican al final para que el bucle no se note). Se pausa con el mouse encima,
+  // al tocar/deslizar o usar las flechas, cuando no está a la vista y si el sistema
+  // pide reducir el movimiento.
+  var track = document.getElementById('galleryTrack');
+  if (wrap && track && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var originals = Array.prototype.slice.call(track.children);
+    originals.forEach(function(sl) {
+      var c = sl.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      var im = c.querySelector('img'); if (im) { im.alt = ''; im.removeAttribute('loading'); }
+      track.appendChild(c);
+    });
+    wrap.style.scrollSnapType = 'none';
+    var SPEED = 30; // píxeles por segundo
+    var pausedUntil = 0, visible = true, hovering = false, pos = wrap.scrollLeft, last = null;
+    function setWidth() { return track.children[originals.length].offsetLeft - track.children[0].offsetLeft; }
+    function hold() { pausedUntil = Date.now() + 4000; }
     ['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach(function(ev) {
       wrap.addEventListener(ev, hold, {passive: true});
     });
@@ -558,9 +558,25 @@ document.addEventListener('DOMContentLoaded',function(){
     wrap.addEventListener('mouseenter', function() { hovering = true; });
     wrap.addEventListener('mouseleave', function() { hovering = false; });
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function(entries) { visible = entries[0].isIntersecting; }, {threshold: 0.3}).observe(wrap);
+      new IntersectionObserver(function(entries) { visible = entries[0].isIntersecting; }, {threshold: 0.1}).observe(wrap);
     }
-    setInterval(tick, DELAY);
+    function frame(t) {
+      var dt = last === null ? 0 : Math.min(t - last, 100) / 1000;
+      last = t;
+      var w = setWidth();
+      if (!visible || hovering || document.hidden || Date.now() < pausedUntil) {
+        pos = wrap.scrollLeft;
+      } else {
+        pos += SPEED * dt;
+      }
+      if (w > 0) {
+        while (pos >= w) pos -= w;
+        while (pos < 0) pos += w;
+      }
+      if (Math.abs(wrap.scrollLeft - pos) >= 0.5) wrap.scrollLeft = pos;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
 })();
 </script>
