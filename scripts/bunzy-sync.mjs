@@ -17,7 +17,10 @@ async function api(path) {
 }
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const clean = html => html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+="[^"]*"/gi, '');
+const real = u => /\/media\/business\//.test(String(u || ''));
+const clean = html => html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+="[^"]*"/gi, '')
+  // Solo se conservan las fotos reales de Nook; las generadas por IA se quitan.
+  .replace(/<p>\s*(<img[^>]*>)\s*<\/p>/gi, '$1').replace(/<img[^>]*src="([^"]*)"[^>]*>/gi, (m, u) => real(u) ? m.replace('<img', '<img loading="lazy"') : '');
 const fecha = (iso, lang) => { try { return new Date(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return ''; } };
 
 const CSS = `
@@ -107,7 +110,7 @@ async function main() {
     let body = `<p class="eyebrow">${en ? 'Blog · NOOK' : 'Blog · NOOK'}</p>
 <h1>${esc(post.title)}</h1>
 <p class="meta">${esc(fecha(post.publishedAt, lang))}${post.readingMinutes ? ` · ${post.readingMinutes} min` : ''}</p>
-${post.thumbnailUrl ? `<img class="cover" src="${esc(post.thumbnailUrl)}" alt="${esc(post.title)}" loading="eager">` : ''}`;
+${real(post.thumbnailUrl) ? `<img class="cover" src="${esc(post.thumbnailUrl)}" alt="${esc(post.title)}" loading="eager">` : ''}`;
     if (post.keyTakeaways?.length) body += `<div class="box prose"><h2>${en ? 'Key points' : 'En resumen'}</h2><ul>${post.keyTakeaways.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`;
     body += `<div class="prose">${clean(marked.parse(post.markdown || ''))}</div>`;
     if (post.faq?.length) body += `<div class="box prose"><h2>${en ? 'FAQ' : 'Preguntas frecuentes'}</h2>${post.faq.map(f => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}</div>`;
@@ -116,7 +119,7 @@ ${post.thumbnailUrl ? `<img class="cover" src="${esc(post.thumbnailUrl)}" alt="$
     await writeFile(`blog/${post.slug}/index.html`, page({
       lang, title: seo.metaTitle || `${post.title} | NOOK by Emi Schobert`,
       description: seo.metaDescription || post.excerpt || '', canonical,
-      ogImage: seo.ogImage || post.thumbnailUrl, jsonLd: seo.jsonLd, body,
+      ogImage: real(seo.ogImage) ? seo.ogImage : (real(post.thumbnailUrl) ? post.thumbnailUrl : undefined), jsonLd: seo.jsonLd, body,
     }));
     urls.push({ loc: canonical, lastmod: String(post.updatedAt || post.publishedAt || '').slice(0, 10) });
   }
