@@ -450,19 +450,19 @@ footer .social-icons{margin-top:16px;}
   <h2 class="section-title" style="margin-bottom:32px;">Book your table</h2>
   <div class="reserva-wrap">
   <div class="reserva-widget">
-  <script type="text/javascript" src="https://www.covermanager.com/js/iframeResizer/iframeResizer.min.js" defer onload="iFrameResize()"></script>
+  <script type="text/javascript" src="https://www.covermanager.com/js/iframeResizer/iframeResizer.min.js" defer onload="var f=document.getElementById('restaurante-nook-malaga-en');if(f&&f.getAttribute('src'))iFrameResize({},f);"></script>
   <div id="covermanager-es" style="display:none;">
     <iframe id="restaurante-nook-malaga" title="Reservas"
       data-src="https://www.covermanager.com/reservation/module_restaurant/restaurante-nook-malaga/spanish"
       allow="payment" frameborder="0" height="550" width="100%"
-      onload="if(typeof iFrameResize==='function') iFrameResize();">
+      onload="if(typeof iFrameResize==='function'&&this.getAttribute('src')) iFrameResize({},this);">
     </iframe>
   </div>
   <div id="covermanager-en">
     <iframe id="restaurante-nook-malaga-en" title="Reservations"
       data-src="https://www.covermanager.com/reservation/module_restaurant/restaurante-nook-malaga/english"
       allow="payment" frameborder="0" height="550" width="100%"
-      onload="if(typeof iFrameResize==='function') iFrameResize();">
+      onload="if(typeof iFrameResize==='function'&&this.getAttribute('src')) iFrameResize({},this);">
     </iframe>
   </div>
   </div>
