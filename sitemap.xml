@@ -14,4 +14,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.nookinmalaga.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nookinmalaga.com/"/>
   </url>
+  <!-- blog -->
+  <url>
+    <loc>https://www.nookinmalaga.com/blog/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://www.nookinmalaga.com/blog/menu-degustacion-en-malaga-guia-para-elegir-el-tuyo/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <!-- /blog -->
 </urlset>
