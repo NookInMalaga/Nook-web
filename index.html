@@ -373,15 +373,15 @@ footer .social-icons{margin-top:16px;}
   <script type="text/javascript" src="https://www.covermanager.com/js/iframeResizer/iframeResizer.min.js" defer onload="iFrameResize()"></script>
   <div id="covermanager-es">
     <iframe id="restaurante-nook-malaga" title="Reservas"
-      src="https://www.covermanager.com/reservation/module_restaurant/restaurante-nook-malaga/spanish"
-      allow="payment" loading="lazy" frameborder="0" height="550" width="100%"
+      data-src="https://www.covermanager.com/reservation/module_restaurant/restaurante-nook-malaga/spanish"
+      allow="payment" frameborder="0" height="550" width="100%"
       onload="if(typeof iFrameResize==='function') iFrameResize();">
     </iframe>
   </div>
   <div id="covermanager-en" style="display:none;">
     <iframe id="restaurante-nook-malaga-en" title="Reservations"
       data-src="https://www.covermanager.com/reservation/module_restaurant/restaurante-nook-malaga/english"
-      allow="payment" loading="lazy" frameborder="0" height="550" width="100%"
+      allow="payment" frameborder="0" height="550" width="100%"
       onload="if(typeof iFrameResize==='function') iFrameResize();">
     </iframe>
   </div>
@@ -741,6 +741,8 @@ document.addEventListener('DOMContentLoaded',function(){
     if (cmEs && cmEn) {
       cmEs.style.display = lang === 'es' ? 'block' : 'none';
       cmEn.style.display = lang === 'en' ? 'block' : 'none';
+      var cmEsFrame = document.getElementById('restaurante-nook-malaga');
+      if (lang === 'es' && cmEsFrame && !cmEsFrame.src && document.readyState === 'complete') { cmEsFrame.src = cmEsFrame.getAttribute('data-src'); }
       var cmEnFrame = document.getElementById('restaurante-nook-malaga-en');
       if (lang === 'en' && cmEnFrame && !cmEnFrame.src) { cmEnFrame.src = cmEnFrame.getAttribute('data-src'); }
     }
@@ -753,5 +755,6 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 })();
 </script>
+<script>window.addEventListener("load",function(){setTimeout(function(){var f=document.getElementById("restaurante-nook-malaga");if(f&&!f.src){f.src=f.getAttribute("data-src");}},300);});</script>
 </body>
 </html>

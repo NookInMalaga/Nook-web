@@ -454,14 +454,14 @@ footer .social-icons{margin-top:16px;}
   <div id="covermanager-es" style="display:none;">
     <iframe id="restaurante-nook-malaga" title="Reservas"
       data-src="https://www.covermanager.com/reservation/module_restaurant/restaurante-nook-malaga/spanish"
-      allow="payment" loading="lazy" frameborder="0" height="550" width="100%"
+      allow="payment" frameborder="0" height="550" width="100%"
       onload="if(typeof iFrameResize==='function') iFrameResize();">
     </iframe>
   </div>
   <div id="covermanager-en">
     <iframe id="restaurante-nook-malaga-en" title="Reservations"
-      src="https://www.covermanager.com/reservation/module_restaurant/restaurante-nook-malaga/english"
-      allow="payment" loading="lazy" frameborder="0" height="550" width="100%"
+      data-src="https://www.covermanager.com/reservation/module_restaurant/restaurante-nook-malaga/english"
+      allow="payment" frameborder="0" height="550" width="100%"
       onload="if(typeof iFrameResize==='function') iFrameResize();">
     </iframe>
   </div>
@@ -835,5 +835,6 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 })();
 </script>
+<script>window.addEventListener("load",function(){setTimeout(function(){var f=document.getElementById("restaurante-nook-malaga-en");if(f&&!f.src){f.src=f.getAttribute("data-src");}},300);});</script>
 </body>
 </html>
