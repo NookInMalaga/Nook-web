@@ -119,7 +119,7 @@ ${real(post.thumbnailUrl) ? `<img class="cover" src="${esc(post.thumbnailUrl)}" 
     await writeFile(`blog/${post.slug}/index.html`, page({
       lang, title: seo.metaTitle || `${post.title} | NOOK by Emi Schobert`,
       description: seo.metaDescription || post.excerpt || '', canonical,
-      ogImage: real(seo.ogImage) ? seo.ogImage : (real(post.thumbnailUrl) ? post.thumbnailUrl : undefined), jsonLd: seo.jsonLd, body,
+      ogImage: real(seo.ogImage) ? seo.ogImage : (real(post.thumbnailUrl) ? post.thumbnailUrl : undefined), jsonLd: seo.jsonLd ? JSON.parse(JSON.stringify(seo.jsonLd).replace(/https:\/\/cdn\.bunzy\.io\/media\/inline\/[^"]*/g, SITE + '/og-nook.jpg')) : undefined, body,
     }));
     urls.push({ loc: canonical, lastmod: String(post.updatedAt || post.publishedAt || '').slice(0, 10) });
   }
