@@ -755,6 +755,6 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 })();
 </script>
-<script>window.addEventListener("load",function(){setTimeout(function(){var f=document.getElementById("restaurante-nook-malaga");if(f&&!f.src){f.src=f.getAttribute("data-src");}},300);});</script>
+<script>(function(){var done=false,ev=["scroll","touchstart","pointerdown","keydown","wheel"];function go(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,go)});var f=document.getElementById("restaurante-nook-malaga");if(f&&!f.src){f.src=f.getAttribute("data-src");}}ev.forEach(function(e){addEventListener(e,go,{passive:true,once:true})});addEventListener("load",function(){setTimeout(go,5000)});if(location.hash==="#reservas")go();})();</script>
 </body>
 </html>
