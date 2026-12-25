@@ -28,7 +28,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Hace falta reservar?", "acceptedAnswer": {"@type": "Answer", "text": "Recomendamos reservar desde la web, pero también recibimos clientes sin reserva, según disponibilidad."}}, {"@type": "Question", "name": "¿Se puede reservar por teléfono?", "acceptedAnswer": {"@type": "Answer", "text": "No tenemos atención telefónica. Reserva desde la web y, para cualquier consulta, escríbenos a nookinmalaga@gmail.com o por Instagram."}}, {"@type": "Question", "name": "¿Qué días abre Nook?", "acceptedAnswer": {"@type": "Answer", "text": "De viernes a lunes, de 13:00 a 16:00 y de 19:00 a 23:00. De martes a jueves, cerrado."}}, {"@type": "Question", "name": "¿Cuánto cuesta el menú degustación?", "acceptedAnswer": {"@type": "Answer", "text": "72 € por persona, con agua y café incluidos. También puedes pedir a la carta."}}, {"@type": "Question", "name": "¿Quién es el chef?", "acceptedAnswer": {"@type": "Answer", "text": "Emi Schobert, chef de Blossom (1 Estrella MICHELIN). Nook está en Calle Strachan 11, la casa donde nació Blossom."}}, {"@type": "Question", "name": "¿Hay opción vegetariana? ¿Y para alergias?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Tenemos opción vegetariana y adaptamos los platos a alergias e intolerancias. Indícalo al hacer la reserva."}}, {"@type": "Question", "name": "¿Se aceptan grupos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, grupos de hasta 8 personas. Para reservar, escríbenos a nookinmalaga@gmail.com."}}, {"@type": "Question", "name": "¿Tiene terraza?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, Nook tiene terraza."}}, {"@type": "Question", "name": "¿Dónde está Nook?", "acceptedAnswer": {"@type": "Answer", "text": "En Calle Strachan 11, en el centro histórico de Málaga, a pocos pasos de la Catedral."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/hero-nook-800.webp" imagesrcset="/img/hero-nook-800.webp 800w, /img/hero-nook.webp 1503w" imagesizes="(max-width:616px) calc(100vw - 16px), 600px" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Poppins:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <style>
 img{height:auto;}
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -232,7 +234,7 @@ footer .social-icons{margin-top:16px;}
 </nav>
 
 <section class="hero">
-  <img src="/img/hero-nook.webp" alt="NOOK by Emi Schobert" width="1503" height="735" fetchpriority="high">
+  <img src="/img/hero-nook-800.webp" srcset="/img/hero-nook-800.webp 800w, /img/hero-nook.webp 1503w" sizes="(max-width:616px) calc(100vw - 16px), 600px" alt="NOOK by Emi Schobert" width="1503" height="735" fetchpriority="high">
 </section>
 
 <div class="intro">
@@ -368,18 +370,18 @@ footer .social-icons{margin-top:16px;}
   <h2 class="section-title" style="margin-bottom:32px;">Reserva tu mesa</h2>
   <div class="reserva-wrap">
   <div class="reserva-widget">
-  <script type="text/javascript" src="https://www.covermanager.com/js/iframeResizer/iframeResizer.min.js"></script>
+  <script type="text/javascript" src="https://www.covermanager.com/js/iframeResizer/iframeResizer.min.js" defer onload="iFrameResize()"></script>
   <div id="covermanager-es">
     <iframe id="restaurante-nook-malaga" title="Reservas"
       src="https://www.covermanager.com/reservation/module_restaurant/restaurante-nook-malaga/spanish"
-      allow="payment" frameborder="0" height="550" width="100%"
+      allow="payment" loading="lazy" frameborder="0" height="550" width="100%"
       onload="if(typeof iFrameResize==='function') iFrameResize();">
     </iframe>
   </div>
   <div id="covermanager-en" style="display:none;">
     <iframe id="restaurante-nook-malaga-en" title="Reservations"
       data-src="https://www.covermanager.com/reservation/module_restaurant/restaurante-nook-malaga/english"
-      allow="payment" frameborder="0" height="550" width="100%"
+      allow="payment" loading="lazy" frameborder="0" height="550" width="100%"
       onload="if(typeof iFrameResize==='function') iFrameResize();">
     </iframe>
   </div>
